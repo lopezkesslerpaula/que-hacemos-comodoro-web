@@ -114,6 +114,7 @@ const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [nearbyOnly, setNearbyOnly] = useState(false);
   const [todayOnly, setTodayOnly] = useState(false);
 const [freeOnly, setFreeOnly] = useState(false);
+  const [weekendOnly, setWeekendOnly] = useState(false);
 const [userLatitude, setUserLatitude] = useState<number | null>(null);
 
 const [advertisements, setAdvertisements] = useState<{
@@ -246,7 +247,18 @@ const { data, error } = await supabase
 
  const visibleEvents = useMemo(() => {
   const normalized = query.trim().toLocaleLowerCase('es');
-   
+   const todayDate = new Date(`${today}T12:00:00-03:00`);
+const dayOfWeek = todayDate.getUTCDay();
+const daysUntilFriday = dayOfWeek === 0 ? -2 : 5 - dayOfWeek;
+
+const friday = new Date(todayDate);
+friday.setUTCDate(friday.getUTCDate() + daysUntilFriday);
+
+const sunday = new Date(friday);
+sunday.setUTCDate(sunday.getUTCDate() + 2);
+
+const weekendStart = friday.toISOString().slice(0, 10);
+const weekendEnd = sunday.toISOString().slice(0, 10);
 
   const filteredEvents = publishedEvents.filter((event) => {
     const matchesDate =
@@ -291,8 +303,9 @@ const matchesFree = !freeOnly || event.price === 'Gratis';
         matchesNearby = distanceKm <= 10;
       }
     }
-
-    return matchesDate && matchesToday && matchesFree && matchesCategory && matchesSearch && matchesNearby;
+const matchesWeekend =
+  !weekendOnly || (event.date >= weekendStart && event.date <= weekendEnd);
+    return matchesDate && matchesToday && matchesFree && matchesWeekend && matchesCategory && matchesSearch && matchesNearby;
   });
    if (
   nearbyOnly &&
@@ -704,7 +717,21 @@ style={{
           >
             📅 Hoy
           </button>
-
+      <button
+        type="button"
+        onClick={() => setWeekendOnly(!weekendOnly)}
+        style={{
+          border: weekendOnly ? '2px solid #7c3aed' : '1px solid #ddd',
+          background: weekendOnly ? '#7c3aed' : '#fff',
+          color: weekendOnly ? '#fff' : '#6d28d9',
+          borderRadius: 999,
+          padding: '10px 16px',
+          fontWeight: 700,
+          cursor: 'pointer',
+        }}
+      >
+        📅 Este finde
+      </button>
           <button
             type="button"
             onClick={() => setFreeOnly(!freeOnly)}
