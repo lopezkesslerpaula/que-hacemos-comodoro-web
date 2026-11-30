@@ -354,6 +354,7 @@ return filteredEvents;
 today,
    todayOnly,
 freeOnly,
+   weekendOnly,
 ]);
 
  async function toggleFavorite(id: string) {
