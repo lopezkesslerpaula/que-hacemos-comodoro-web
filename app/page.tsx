@@ -32,8 +32,8 @@ const categories = [
   ['🎉', 'Fiestas'],
   ['📚', 'Educación'],
   ['🤝', 'Comunidad'],
-    '🎬 Cine',
-  '🎭 Teatro',
+ ['🎬', 'Cine'],
+['🎭', 'Teatro'],
 ] as const;
 
 const events: EventItem[] = [
