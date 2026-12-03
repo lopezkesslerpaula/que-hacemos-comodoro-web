@@ -308,6 +308,8 @@ if (enviado) {
                     <option>Fiestas</option>
                     <option>Educación</option>
                     <option>Comunidad</option>
+                    <option>Cine</option>
+<option>Teatro</option>
                   </select>
                 </label>
 
